@@ -249,7 +249,7 @@ class CodeExplorerTools:
                     
                     if os.path.isdir(item_path):
                         # Handle directory
-                        result.append(f"{'  ' * indent}📁 {item}/")
+                        result.append(f"{'  ' * indent}[DIR] {item}/")
                         # Recursively handle subdirectory
                         children = format_dir_structure(item_path, indent + 1, f"{prefix}/{item}" if prefix else item)
                         result.extend(children)
@@ -261,7 +261,7 @@ class CodeExplorerTools:
             except PermissionError:
                 result.append(f"{'  ' * indent}🔒 Cannot access {os.path.basename(dir_path)}/ (permission denied)")
             except Exception as e:
-                result.append(f"{'  ' * indent}❌ Read error: {str(e)}")
+                result.append(f"{'  ' * indent}[ERROR] Read error: {str(e)}")
             
             return result
         

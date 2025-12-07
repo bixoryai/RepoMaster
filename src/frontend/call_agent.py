@@ -3,6 +3,7 @@ import streamlit as st
 from configs.oai_config import get_llm_config
 import os
 import asyncio
+import re
 from configs.oai_config import get_llm_config
 from src.services.agents.deep_search_agent import AutogenDeepSearchAgent
 from src.services.agents.agent_client import EnhancedMessageProcessor
@@ -11,6 +12,41 @@ from src.utils.tool_streamlit import random_string
 from streamlit_extras.colored_header import colored_header
 
 from src.core.agent_scheduler import RepoMasterAgent
+
+def extract_repository_from_message(message):
+    """
+    Extract repository URL or path from user message.
+
+    Args:
+        message: User's message text
+
+    Returns:
+        Extracted repository URL/path or None if not found
+    """
+    # Pattern 1: GitHub URLs
+    github_pattern = r'https?://github\.com/[\w\-]+/[\w\-\.]+'
+    github_match = re.search(github_pattern, message)
+    if github_match:
+        return github_match.group(0)
+
+    # Pattern 2: GitHub shorthand (owner/repo)
+    shorthand_pattern = r'\b([a-zA-Z0-9\-_]+/[a-zA-Z0-9\-_\.]+)\b'
+    shorthand_match = re.search(shorthand_pattern, message)
+    if shorthand_match:
+        potential_repo = shorthand_match.group(1)
+        # Check if it looks like a GitHub repo (not a file path)
+        if '/' in potential_repo and not potential_repo.startswith(('C:/', '/', '.')):
+            return f"https://github.com/{potential_repo}"
+
+    # Pattern 3: Local file paths (Windows and Unix)
+    path_pattern = r'(?:[A-Za-z]:\\|/)[\w\\/\-\.]+'
+    path_match = re.search(path_pattern, message)
+    if path_match:
+        path = path_match.group(0)
+        if os.path.exists(path):
+            return path
+
+    return None
 
 class AgentCaller:
     def __init__(self):
@@ -131,12 +167,26 @@ class AgentCaller:
             )
         elif agent_mode == "repository_agent":
             # Use Repository Agent
-            # For repository agent, we need to extract repository info from messages
-            # For now, use the unified interface
-            ai_response = self.repo_master.run_repository_agent(
-                task_description=messages,
-                repository=None  # Can be enhanced to extract from messages
-            )
+            # Extract repository information from the user's message
+            repository = extract_repository_from_message(messages)
+
+            if repository is None:
+                # If no repository found, ask the user to provide one
+                ai_response = (
+                    "⚠️ **Repository Not Found**\n\n"
+                    "I couldn't find a repository URL or path in your message. "
+                    "Please provide one of the following:\n\n"
+                    "1. GitHub URL: `https://github.com/owner/repo`\n"
+                    "2. GitHub shorthand: `owner/repo`\n"
+                    "3. Local path: `C:/path/to/repo` or `/path/to/repo`\n\n"
+                    "Example: *Analyze the repository https://github.com/pytorch/pytorch*"
+                )
+            else:
+                # Call repository agent with extracted repository
+                ai_response = self.repo_master.run_repository_agent(
+                    task_description=messages,
+                    repository=repository
+                )
         else:
             # Default: unified mode
             ai_response = self.repo_master.solve_task_with_repo(messages)

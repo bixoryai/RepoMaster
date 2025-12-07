@@ -203,6 +203,10 @@ The JSON format should be like this:
         Returns:
             Result of agent executing the task, usually containing task completion status and output content description
         """
+        # Handle None repository - should not be called with None
+        if repository is None:
+            raise ValueError("Repository parameter cannot be None. Please provide a GitHub URL or local repository path.")
+
         # Automatically detect repository type
         if repo_type is None:
             if repository.startswith(('http://', 'https://')) and 'github.com' in repository:

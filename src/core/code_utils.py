@@ -354,7 +354,7 @@ def _create_virtual_env(venv_path):
             shell=True
         )
     else:
-        print(f"⚠️ Warning: requirements file does not exist {requirements_path}, using fallback installation method")
+        print(f"[WARNING] requirements file does not exist {requirements_path}, using fallback installation method")
         # Fallback method: directly install key dependencies
         subprocess.run(
             f"{activate_cmd} pip install numpy pandas torch transformers==4.35.0 tokenizers'",

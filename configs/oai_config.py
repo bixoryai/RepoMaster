@@ -122,7 +122,7 @@ def validate_and_get_fallback_config(api_type: str = None, service_type: str = '
     # If no api_type specified, use provider priority
     if api_type is None:
         provider, config = get_provider_by_priority()
-        print(f"✅ Using API provider '{provider}' with valid configuration")
+        print(f"[OK] Using API provider '{provider}' with valid configuration")
         return provider, config
     
     # Original logic for specific api_type

@@ -2,7 +2,7 @@
 hideTopBar = true
 
 [server]
-showErrorDetails = false
+# showErrorDetails option has been removed in newer Streamlit versions
 
 [browser]
 gatherUsageStats = false

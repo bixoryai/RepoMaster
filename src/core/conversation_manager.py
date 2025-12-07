@@ -74,7 +74,7 @@ class ConversationManager:
             if optimized_history:
                 return f"[History Message]:\n{optimized_history}\n[Current User Question]:\n{current_input}\n"
         except Exception as e:
-            print(f"⚠️  Warning: Failed to optimize dialogue history: {e}")
+            print(f"[WARNING] Failed to optimize dialogue history: {e}")
         
         # Fallback: return current input
         return current_input
@@ -125,7 +125,7 @@ class ConversationManager:
             if file_path.exists():
                 self.messages = joblib.load(file_path)
         except Exception as e:
-            print(f"⚠️  Warning: Failed to load conversation history: {e}")
+            print(f"[WARNING] Failed to load conversation history: {e}")
             self.messages = []
     
     def _save_conversation(self):
@@ -134,7 +134,7 @@ class ConversationManager:
             file_path = self.data_dir / f"{self.user_id}_{self.mode}_conversation.pkl"
             joblib.dump(self.messages, file_path)
         except Exception as e:
-            print(f"⚠️  Warning: Failed to save conversation history: {e}")
+            print(f"[WARNING] Failed to save conversation history: {e}")
     
     def clear_conversation(self):
         """Clear conversation history"""
@@ -142,7 +142,7 @@ class ConversationManager:
         # Only save to disk if persistent mode is enabled
         if self.persistent:
             self._save_conversation()
-        print("✅ Conversation history cleared")
+        print("[OK] Conversation history cleared")
     
     def show_history(self):
         """Show conversation history summary"""

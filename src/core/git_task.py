@@ -288,7 +288,7 @@ class AgentRunner:
             # task += "## Very Important Note: Output results must be named starting with 'output', such as output.txt, output.wav, etc. If there are multiple files, name them as output_01, output_02, etc. Remember to save them in the first-level subdirectory (e.g., <'{target_output_path}/output.txt'>), as the system will match files based on this naming pattern to retrieve results for subsequent task completion testing."
             
             # work_dir = target_repo_path
-            print(f"✅ Working Directory: {work_dir}")
+            print(f"[OK] Working Directory: {work_dir}")
             
             # Run code agent
             explorer = CodeExplorer(

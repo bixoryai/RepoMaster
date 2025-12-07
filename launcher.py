@@ -442,10 +442,10 @@ def check_api_configuration() -> bool:
         return True
             
     except ImportError:
-        print("⚠️  oai_config not found, skip configuration check")
+        print("[WARNING] oai_config not found, skip configuration check")
         return False
     except Exception as e:
-        print(f"⚠️  Configuration check error: {e}")
+        print(f"[WARNING] Configuration check error: {e}")
         return False
 
 def show_available_modes():
@@ -571,12 +571,12 @@ def main():
             raise ValueError(f"Unsupported running mode: {args.mode}")
             
     except KeyboardInterrupt:
-        print("\n👋 Program interrupted by user")
+        print("\n[INFO] Program interrupted by user")
     except Exception as e:
         import traceback
         traceback.print_exc()
         logging.error(f"Startup failed: {e}")
-        print(f"❌ Startup failed: {e}")
+        print(f"[ERROR] Startup failed: {e}")
         sys.exit(1)
 
 if __name__ == "__main__":

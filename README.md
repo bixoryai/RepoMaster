@@ -122,24 +122,54 @@ JINA_API_KEY=your_jina_key              # Web content extraction
 
 ### Launch
 
+**Windows Users - One-Click Launcher (Recommended):**
+```batch
+# Double-click this file or run from command line:
+launch_repomaster.bat
+# Automatically starts with proper UTF-8 encoding on port 7188
+# Access the web dashboard at: http://localhost:7188
+```
+
 **Web Interface (Recommended for beginners):**
 ```bash
-python launcher.py --mode frontend
-# Access the web dashboard at: http://localhost:8501
+# Windows (use UTF-8 flag):
+python -X utf8 launcher.py --mode frontend --streamlit-port 7188
+
+# Linux/Mac:
+python launcher.py --mode frontend --streamlit-port 7188
+
+# Access the web dashboard at: http://localhost:7188
 ```
 
 **Command Line Interface (Recommended for advanced users):**
 ```bash
+# Windows (use UTF-8 flag):
+python -X utf8 launcher.py --mode backend --backend-mode unified
+
+# Linux/Mac:
 python launcher.py --mode backend --backend-mode unified
+
 # Provides intelligent multi-agent orchestration via terminal
 ```
 
 **Specialized Agent Access:**
 ```bash
+# Windows:
+python -X utf8 launcher.py --mode backend --backend-mode deepsearch      # Deep Search Agent
+python -X utf8 launcher.py --mode backend --backend-mode general_assistant  # Programming Assistant
+python -X utf8 launcher.py --mode backend --backend-mode repository_agent   # Repository Agent
+
+# Linux/Mac:
 python launcher.py --mode backend --backend-mode deepsearch      # Deep Search Agent
 python launcher.py --mode backend --backend-mode general_assistant  # Programming Assistant
 python launcher.py --mode backend --backend-mode repository_agent   # Repository Agent
 ```
+
+**Windows Compatibility Notes:**
+- **Always use `-X utf8` flag** when running Python commands to avoid Unicode encoding errors
+- **Use the provided `launch_repomaster.bat`** script for easiest startup (handles UTF-8 automatically)
+- All console output has been optimized for Windows compatibility
+- Default port is now **7188** for consistency
 
 > 📘 **Need help?** Check our comprehensive [User Guide](USAGE.md) for advanced configuration, troubleshooting, and detailed usage examples.
 

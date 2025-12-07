@@ -42,11 +42,11 @@ class BaseCodeExplorer:
                     print("║" + "📋 COPYING ENVIRONMENT FROM BASE".center(68) + "║")
                     print("╠" + "═" * 68 + "╣")
                     print(f"║ 📂 From: {base_venv_path}".ljust(69) + "║")
-                    print(f"║ 📁 To: {self.venv_path}".ljust(69) + "║")
+                    print(f"║ [PATH] To: {self.venv_path}".ljust(69) + "║")
                     print("║ ⏳ This will be much faster than fresh installation...".ljust(69) + "║")
                     print("╚" + "═" * 68 + "╝")
                     os.system(f"cp -a {base_venv_path} {self.venv_path}")
-                    print("✅ Environment copied successfully!\n")
+                    print("[OK] Environment copied successfully!\n")
                 
                 # Load the copied environment
                 env_builder = venv.EnvBuilder(with_pip=True)
@@ -101,24 +101,24 @@ class BaseCodeExplorer:
         print("═" * 70)
         
         if status == "loading":
-            print("✅ Found existing environment - Loading instantly!")
-            print(f"📂 Location: {self.venv_path}")
-            print("💡 Note: Dependencies already installed, ready to use!")
+            print("[OK] Found existing environment - Loading instantly!")
+            print(f"[PATH] Location: {self.venv_path}")
+            print("[NOTE] Dependencies already installed, ready to use!")
         
         print("═" * 70 + "\n")
     
     def _print_venv_setup_notice(self, env_type):
         """Print elegant setup notice with todo list style"""
         print("\n" + "╔" + "═" * 68 + "╗")
-        print("║" + "🚀 VIRTUAL ENVIRONMENT SETUP".center(68) + "║")
+        print("║" + "[SETUP] VIRTUAL ENVIRONMENT".center(68) + "║")
         print("╠" + "═" * 68 + "╣")
         
         env_desc = "Persistent Environment" if env_type == "persistent" else "Temporary Environment"
         print(f"║ 📦 Setting up: {env_desc}".ljust(69) + "║")
-        print(f"║ 📁 Location: {self.venv_path}".ljust(69) + "║")
+        print(f"║ [PATH] Location: {self.venv_path}".ljust(69) + "║")
         print("║" + " " * 68 + "║")
-        print("║ ⏱️  ESTIMATED TIME: 2-3 minutes".ljust(69) + "║")
-        print("║ 💡 This setup runs ONLY ONCE per environment".ljust(69) + "║")
+        print("║ [TIME] ESTIMATED TIME: 2-3 minutes".ljust(69) + "║")
+        print("║ [NOTE] This setup runs ONLY ONCE per environment".ljust(69) + "║")
         print("║" + " " * 68 + "║")
         print("║ 📋 INSTALLATION CHECKLIST:".ljust(69) + "║")
         print("║   ⬜ Create virtual environment".ljust(69) + "║")
@@ -126,7 +126,7 @@ class BaseCodeExplorer:
         print("║   ⬜ Install LLM dependencies".ljust(69) + "║")
         print("║   ⬜ Verify installation".ljust(69) + "║")
         print("╚" + "═" * 68 + "╝")
-        print("\n🎯 Starting setup process...\n")
+        print("\n[START] Starting setup process...\n")
     
     def _create_virtual_env(self, venv_path):
         """Create virtual environment and install basic dependencies"""
@@ -134,7 +134,7 @@ class BaseCodeExplorer:
         # Use autogen's method to create virtual environment
         print("┌─ Task 1/4: Creating virtual environment...")
         self.venv_context = create_virtual_env(venv_path)
-        print("└─ ✅ Virtual environment created successfully!\n")
+        print("└─ [OK] Virtual environment created successfully!\n")
         
         # Install basic dependencies - use . instead of source, compatible with sh and bash
         # And explicitly specify using bash to execute commands
@@ -143,7 +143,7 @@ class BaseCodeExplorer:
         
         print("┌─ Task 2/4: Updating pip to latest version...")
         subprocess.run(f"{activate_cmd} pip install -U pip'", shell=True)
-        print("└─ ✅ Pip updated successfully!\n")
+        print("└─ [OK] Pip updated successfully!\n")
         
         # Get absolute path of requirements file
         current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -161,10 +161,10 @@ class BaseCodeExplorer:
                 f"{activate_cmd} pip install -r {requirements_path}'",
                 shell=True
             )
-            print("└─ ✅ LLM dependencies installed successfully!\n")
+            print("└─ [OK] LLM dependencies installed successfully!\n")
         else:
             print("┌─ Task 3/4: Installing LLM dependencies (backup method)...")
-            print(f"│  ⚠️  Requirements file not found: {requirements_path}")
+            print(f"│  [WARNING] Requirements file not found: {requirements_path}")
             print("│  📦 Installing essential packages: numpy, pandas, torch, transformers...")
             print("│  ⏳ This may take 2-3 minutes depending on your network...")
             # Backup method: directly install key dependencies
@@ -172,18 +172,18 @@ class BaseCodeExplorer:
                 f"{activate_cmd} pip install numpy pandas'",
                 shell=True
             )
-            print("└─ ✅ Essential LLM dependencies installed successfully!\n")
+            print("└─ [OK] Essential LLM dependencies installed successfully!\n")
         
         print("┌─ Task 4/4: Verifying installation...")
-        print("└─ ✅ All tasks completed successfully!\n")
+        print("└─ [OK] All tasks completed successfully!\n")
         
         # Final success message
         print("╔" + "═" * 68 + "╗")
         print("║" + "🎉 SETUP COMPLETED SUCCESSFULLY!".center(68) + "║")
         print("╠" + "═" * 68 + "╣")
-        print("║ ✅ Virtual environment is ready for use".ljust(69) + "║")
-        print("║ 💡 Next time this will load instantly (no setup needed)".ljust(69) + "║")
-        print("║ 🚀 You can now run your LLM applications!".ljust(69) + "║")
+        print("║ [OK] Virtual environment is ready for use".ljust(69) + "║")
+        print("║ [NOTE] Next time this will load instantly (no setup needed)".ljust(69) + "║")
+        print("║ [READY] You can now run your LLM applications!".ljust(69) + "║")
         print("╚" + "═" * 68 + "╝\n")
         return self.venv_context
     
@@ -196,10 +196,10 @@ class BaseCodeExplorer:
             print("\n" + "╔" + "═" * 68 + "╗")
             print("║" + "🧹 ENVIRONMENT CLEANUP".center(68) + "║")
             print("╠" + "═" * 68 + "╣")
-            print(f"║ 📁 Removing: {self.venv_path}".ljust(69) + "║")
+            print(f"║ [PATH] Removing: {self.venv_path}".ljust(69) + "║")
             print("╚" + "═" * 68 + "╝")
             shutil.rmtree(self.venv_path)
-            print("✅ Cleanup completed successfully!\n")
+            print("[OK] Cleanup completed successfully!\n")
     
     
     def _setup_agents(self):
