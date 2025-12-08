@@ -69,8 +69,26 @@ class DataProcessor:
             os.makedirs(target_path, exist_ok=True)
         
         if os.path.isfile(data_path):
-            os.system(f"ln -s {data_path} {target_path}/")
-            return f"{target_path}/{Path(data_path).name}"
+            # Use shutil.copy2 for reliable cross-platform file copying
+            import shutil
+            filename = Path(data_path).name
+            destination = f"{target_path}/{filename}"
+            
+            # Copy the file instead of creating symlink (more reliable on Windows)
+            try:
+                shutil.copy2(data_path, destination)
+                print(f"Copied file: {data_path} -> {destination}")
+                return destination
+            except Exception as e:
+                print(f"Error copying file {data_path}: {e}")
+                # Fallback: try symlink on Unix systems
+                try:
+                    os.system(f"ln -s {data_path} {target_path}/")
+                    return destination
+                except:
+                    # If both fail, return the original path
+                    print(f"Warning: Could not copy or link file, using original path")
+                    return data_path
         
         for file in os.listdir(data_path):
             source = f"{data_path}/{file}"
