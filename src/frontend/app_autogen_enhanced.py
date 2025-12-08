@@ -673,8 +673,9 @@ def chat_interface():
     # Initialize local_files state, ensure it includes all files in current work directory
     # This avoids repeatedly displaying existing files in new conversation rounds
     if "local_files" not in st.session_state:
-        from src.services.agents.agent_client import EnhancedMessageProcessor
-        st.session_state["local_files"] = EnhancedMessageProcessor.get_latest_files(work_dir)
+        from src.services.autogen_upgrade.file_monitor import get_directory_files
+        from pathlib import Path
+        st.session_state["local_files"] = list(get_directory_files(Path(work_dir)).keys())
     
     # File upload area - placed above input box, using new simplified design
     st.markdown("---")  # Separator line
@@ -706,8 +707,9 @@ def chat_interface():
     if prompt := st.chat_input('💬 Please input your question...', key="chat_input"):
         # Before starting processing, first sync local_files state to ensure it includes all files in current work directory
         # This avoids repeatedly displaying existing files in new conversation rounds
-        from src.services.agents.agent_client import EnhancedMessageProcessor
-        current_files = EnhancedMessageProcessor.get_latest_files(st.session_state.work_dir)
+        from src.services.autogen_upgrade.file_monitor import get_directory_files
+        from pathlib import Path
+        current_files = list(get_directory_files(Path(st.session_state.work_dir)).keys())
         if "local_files" not in st.session_state:
             st.session_state["local_files"] = current_files
         else:
