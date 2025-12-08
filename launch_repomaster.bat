@@ -33,16 +33,26 @@ if not exist "configs\.env" (
     exit /b 1
 )
 
+REM Kill any existing processes on port 8500
+echo [INFO] Checking for existing RepoMaster instance on port 8500...
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr :8500 ^| findstr LISTENING') do (
+    echo [INFO] Found existing process on port 8500 (PID: %%a), stopping it...
+    taskkill /F /PID %%a >nul 2>&1
+)
+
+REM Small delay to ensure port is released
+timeout /t 2 /nobreak >nul 2>&1
+
 echo [INFO] Starting RepoMaster...
-echo [INFO] Port: 7188
-echo [INFO] URL: http://localhost:7188
+echo [INFO] Port: 8500
+echo [INFO] URL: http://localhost:8500
 echo.
 echo Press Ctrl+C to stop the server
 echo ====================================================================
 echo.
 
 REM Launch with UTF-8 encoding support
-python -X utf8 launcher.py --mode frontend --streamlit-port 7188
+python -X utf8 launcher.py --mode frontend --streamlit-port 8500
 
 REM If the script exits, pause to show any error messages
 if errorlevel 1 (

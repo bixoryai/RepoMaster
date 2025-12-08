@@ -73,8 +73,8 @@ check_status() {
     if pgrep -f "streamlit run" > /dev/null; then
         echo -e "${GREEN}✅ Streamlit frontend service is running${NC}"
         echo "   PID: $(pgrep -f 'streamlit run')"
-        echo "   Port: 8501"
-        echo "   Access: http://localhost:8501"
+        echo "   Port: 8500"
+        echo "   Access: http://localhost:8500"
     else
         echo -e "${RED}❌ Streamlit frontend service is not running${NC}"
     fi
@@ -121,21 +121,18 @@ restart_services() {
 # Start frontend service (daemon mode)
 start_frontend_daemon() {
     echo -e "${CYAN}🌐 Starting Streamlit frontend service (background mode)...${NC}"
-    
-    # Check if already running
-    if pgrep -f "streamlit run" > /dev/null; then
-        echo -e "${YELLOW}⚠️  Streamlit service is already running${NC}"
-        return
-    fi
-    
-    nohup python launcher.py --mode frontend > logs/streamlit.log 2>&1 &
-    
+
+    # Kill any existing process on port 8500
+    kill_port_8500
+
+    nohup env PYTHONIOENCODING=utf-8 python launcher.py --mode frontend --streamlit-port 8500 > logs/streamlit.log 2>&1 &
+
     # Wait for service to start
     sleep 3
-    
+
     if pgrep -f "streamlit run" > /dev/null; then
         echo -e "${GREEN}✅ Streamlit service started successfully${NC}"
-        echo -e "${GREEN}   Access URL: http://localhost:8501${NC}"
+        echo -e "${GREEN}   Access URL: http://localhost:8500${NC}"
         echo -e "${GREEN}   Log file: logs/streamlit.log${NC}"
     else
         echo -e "${RED}❌ Streamlit service failed to start${NC}"
@@ -143,10 +140,47 @@ start_frontend_daemon() {
     fi
 }
 
+# Kill process using port 8500
+kill_port_8500() {
+    echo -e "${YELLOW}🔍 Checking for existing process on port 8500...${NC}"
+
+    # Check if running on Windows (Git Bash/MinGW)
+    if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "win32" || "$OSTYPE" == "cygwin" ]]; then
+        # Windows: Use netstat and taskkill
+        local pid=$(netstat -aon 2>/dev/null | grep ":8500.*LISTENING" | awk '{print $5}' | head -1)
+
+        if [ -n "$pid" ]; then
+            echo -e "${YELLOW}⚠️  Found existing process on port 8500 (PID: $pid), stopping it...${NC}"
+            taskkill //F //PID $pid >nul 2>&1
+            sleep 2
+            echo -e "${GREEN}✅ Port 8500 is now available${NC}"
+        else
+            echo -e "${GREEN}✅ Port 8500 is available${NC}"
+        fi
+    else
+        # Unix/Linux/Mac: Use lsof
+        local pid=$(lsof -ti:8500 2>/dev/null)
+
+        if [ -n "$pid" ]; then
+            echo -e "${YELLOW}⚠️  Found existing process on port 8500 (PID: $pid), stopping it...${NC}"
+            kill -9 $pid 2>/dev/null
+            sleep 2
+            echo -e "${GREEN}✅ Port 8500 is now available${NC}"
+        else
+            echo -e "${GREEN}✅ Port 8500 is available${NC}"
+        fi
+    fi
+}
+
 # Start frontend service (interactive mode)
 start_frontend() {
     echo -e "${CYAN}🌐 Starting Streamlit frontend interface...${NC}"
-    python launcher.py --mode frontend
+
+    # Kill any existing process on port 8500
+    kill_port_8500
+
+    echo -e "${CYAN}🚀 Launching on port 8500...${NC}"
+    PYTHONIOENCODING=utf-8 python launcher.py --mode frontend --streamlit-port 8500
 }
 
 # Start backend service
@@ -178,10 +212,10 @@ case "$1" in
     "daemon")
         start_frontend_daemon
         ;;
-    "frontend")
+    "frontend"|"")
         start_frontend
         ;;
-    "backend"|"")
+    "backend")
         start_backend "$2"
         ;;
     *)
