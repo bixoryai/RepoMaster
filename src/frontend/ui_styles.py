@@ -451,6 +451,22 @@ class UIStyleManager:
             background: linear-gradient(135deg, var(--background-primary) 0%, var(--background-secondary) 100%);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
+
+        /* Compact main content area - remove top padding/margin */
+        .main .block-container {
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            max-width: 100% !important;
+        }
+
+        /* Remove top spacing from main content */
+        .main > div:first-child {
+            padding-top: 0 !important;
+        }
+
+        section.main > div {
+            padding-top: 1rem !important;
+        }
         
         /* Hide Streamlit default elements */
         #MainMenu {visibility: hidden;}
