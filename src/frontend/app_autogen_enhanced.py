@@ -208,30 +208,63 @@ class EnhancedSidebarManager:
             
             # Apply sidebar styles
             self.style_manager.apply_sidebar_styles()
-            
-            # Sidebar title
+            # ===== HEADER SECTION AT TOP =====
+            # App logo and title
             st.markdown("""
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <h2 style="color: var(--primary-color); margin: 0;">💬 Chat Management</h2>
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <h1 style="color: var(--primary-color); margin: 0; font-size: 1.5rem;">✨ Code RepoMaster</h1>
             </div>
             """, unsafe_allow_html=True)
-            
+
+            # User status/welcome message
+            if st.session_state.get('logged_in'):
+                user_name = st.session_state.get('username', 'User')
+                st.markdown(f"""
+                <div style="padding: 0.75rem; background: var(--background-tertiary); border-radius: 0.5rem; margin-bottom: 1rem; text-align: center;">
+                    <div style="color: var(--secondary-color); font-size: 0.9rem;">
+                        👤 <strong>{user_name}</strong>
+                    </div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">
+                        Logged in
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+            else:
+                st.markdown(f"""
+                <div style="padding: 0.75rem; background: var(--background-tertiary); border-radius: 0.5rem; margin-bottom: 1rem; text-align: center;">
+                    <div style="color: var(--warning-color); font-size: 0.9rem;">
+                        🏃 <strong>Guest</strong> • {self.user_id[:6]}
+                    </div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">
+                        Chat history persists
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+
+            st.markdown("---")
+
+            # ===== CHAT MANAGEMENT SECTION =====
+            st.markdown("""
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <h2 style="color: var(--primary-color); margin: 0; font-size: 1.2rem;">💬 Chat Management</h2>
+            </div>
+            """, unsafe_allow_html=True)
+
             # New chat button
             if st.button("➕ New Chat", key="new_chat_button", help="Start a new conversation", use_container_width=True):
                 return self._create_new_chat(past_chats)
             
             st.markdown("---")
-            
-            # Chat history title
-            st.markdown('<div class="section-title">📚 Chat History</div>', unsafe_allow_html=True)
-            
+
+            # ===== CHAT HISTORY SECTION (COLLAPSIBLE) =====
             # Initialize chat_id
             if "chat_id" not in st.session_state:
                 st.session_state.chat_id = generate_chat_id()  # Use short ID
-            
-            # Render chat history
-            self._render_chat_history(past_chats)
-            
+
+            # Render chat history in collapsible expander
+            with st.expander("📚 Chat History", expanded=True):
+                self._render_chat_history(past_chats)
+
             # Agent mode selector
             st.markdown("---")
             self._render_agent_mode_selector()
