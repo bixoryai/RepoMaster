@@ -237,6 +237,43 @@ https://github.com/user-attachments/assets/a21b2f2e-a31c-4afd-953d-d143beef781a
 
 ---
 
+## ✨ Recent Enhancements
+
+### Web Interface Improvements (December 2025)
+
+The RepoMaster web interface has received significant UX enhancements to improve user experience:
+
+**🔄 Persistent Chat History**
+- Guest user sessions now persist across browser sessions using localStorage
+- Chat history is automatically saved and restored when you return
+- No need to log in to keep your conversation history
+
+**🎨 Optimized UI Layout**
+- Reorganized sidebar with app header at the top
+- Collapsible chat history section for better space management
+- Compact main content area with reduced padding (75% space reduction)
+- More visible chat content without scrolling
+
+**🚀 Interactive Quick-Start Buttons**
+- Four quick-start buttons for common tasks:
+  - 🔍 **Repo Search** - Automatically searches GitHub repositories
+  - 🐛 **Debug** - Provides debugging assistance with code templates
+  - 💻 **Analysis** - Analyzes repository structure and components
+  - 🚀 **Development** - Helps build projects from scratch
+- Each button automatically sets the appropriate AI agent mode
+- Provides helpful prompt templates to guide users
+- Toast notifications provide instant visual feedback
+
+**💡 Enhanced User Experience**
+- Streamlined welcome message with actionable buttons
+- Toast popup notifications for better feedback during interactions
+- Improved visual hierarchy and information organization
+- Reduced clutter with collapsible sections
+
+These improvements make RepoMaster more intuitive and efficient for both new and experienced users.
+
+---
+
 ## 🤝 Contributing
 
 <div align="center">
