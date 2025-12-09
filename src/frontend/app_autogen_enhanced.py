@@ -89,12 +89,21 @@ def initialize_data_directory():
     os.makedirs(DATA_DIR, exist_ok=True)
 
 def get_user_id():
-    """Get user ID"""
+    """Get user ID with browser localStorage persistence for guests"""
     if st.session_state.get('logged_in'):
         return st.session_state.user_id
     else:
+        # Check if guest_user_id exists in session_state
         if 'guest_user_id' not in st.session_state:
-            st.session_state.guest_user_id = generate_short_id(6)  # 6-character short ID
+            # Try to get from localStorage via query params (set by JavaScript)
+            if 'guest_id_from_storage' in st.session_state:
+                st.session_state.guest_user_id = st.session_state.guest_id_from_storage
+            else:
+                # Generate new guest ID
+                st.session_state.guest_user_id = generate_short_id(6)  # 6-character short ID
+                # Mark that we need to save to localStorage
+                st.session_state.save_guest_id_to_storage = True
+
         return st.session_state.guest_user_id
 
 def load_past_chats(user_id: str) -> Dict[str, str]:
@@ -822,7 +831,25 @@ def main():
         layout="wide",
         initial_sidebar_state="expanded"
     )
-    
+
+    # Browser localStorage for guest ID persistence
+    st.markdown("""
+        <script>
+        const storedGuestId = localStorage.getItem('repomaster_guest_id');
+        if (storedGuestId) {
+            const url = new URL(window.location);
+            if (!url.searchParams.has('guest_id')) {
+                url.searchParams.set('guest_id', storedGuestId);
+                window.history.replaceState({}, '', url);
+            }
+        }
+        function saveGuestId(guestId) {
+            localStorage.setItem('repomaster_guest_id', guestId);
+        }
+        window.saveGuestId = saveGuestId;
+        </script>
+    """, unsafe_allow_html=True)
+
     # Initialize session state
     if 'logged_in' not in st.session_state:
         st.session_state.logged_in = False
@@ -833,6 +860,23 @@ def main():
     if 'show_file_browser' not in st.session_state:
         st.session_state.show_file_browser = False
     
+    # Restore guest ID from query params
+    try:
+        query_params = st.query_params
+        if 'guest_id' in query_params and not st.session_state.get('logged_in'):
+            stored_id = query_params['guest_id']
+            if stored_id:
+                st.session_state.guest_id_from_storage = stored_id
+    except:
+        pass
+
+    # Save new guest ID to localStorage
+    if not st.session_state.get('logged_in') and st.session_state.get('save_guest_id_to_storage'):
+        guest_id = st.session_state.get('guest_user_id')
+        if guest_id:
+            st.markdown(f"<script>if(window.saveGuestId)window.saveGuestId('{guest_id}');</script>", unsafe_allow_html=True)
+            st.session_state.save_guest_id_to_storage = False
+
     # Routing logic
     if st.session_state.show_login:
         enhanced_login_interface()
