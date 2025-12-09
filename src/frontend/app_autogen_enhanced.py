@@ -615,31 +615,31 @@ class EnhancedMessageRenderer:
 
         with col1:
             if st.button("🔍 Repo Search", key="quick_repo_search", use_container_width=True, help="Search and analyze GitHub repositories"):
-                with st.spinner("Loading prompt suggestion..."):
-                    st.session_state.agent_mode = "deepsearch"
-                    st.session_state.quick_action_prompt = "Search for popular Python machine learning repositories on GitHub"
-                    st.rerun()
+                st.toast("🔍 Loading Repo Search mode...", icon="🔍")
+                st.session_state.agent_mode = "deepsearch"
+                st.session_state.quick_action_prompt = "Search for popular Python machine learning repositories on GitHub"
+                st.rerun()
 
         with col2:
             if st.button("🐛 Debug", key="quick_debug", use_container_width=True, help="Debug and fix code issues"):
-                with st.spinner("Loading prompt suggestion..."):
-                    st.session_state.agent_mode = "general_assistant"
-                    st.session_state.quick_action_prompt = "Help me debug this code: [paste your code here]"
-                    st.rerun()
+                st.toast("🐛 Loading Debug mode...", icon="🐛")
+                st.session_state.agent_mode = "general_assistant"
+                st.session_state.quick_action_prompt = "Help me debug this code: [paste your code here]"
+                st.rerun()
 
         with col3:
             if st.button("💻 Analysis", key="quick_analysis", use_container_width=True, help="Analyze code and repositories"):
-                with st.spinner("Loading prompt suggestion..."):
-                    st.session_state.agent_mode = "repository_agent"
-                    st.session_state.quick_action_prompt = "Analyze the structure and key components of this repository"
-                    st.rerun()
+                st.toast("💻 Loading Analysis mode...", icon="💻")
+                st.session_state.agent_mode = "repository_agent"
+                st.session_state.quick_action_prompt = "Analyze the structure and key components of this repository"
+                st.rerun()
 
         with col4:
             if st.button("🚀 Development", key="quick_development", use_container_width=True, help="Generate code and build projects"):
-                with st.spinner("Loading prompt suggestion..."):
-                    st.session_state.agent_mode = "general_assistant"
-                    st.session_state.quick_action_prompt = "Help me build a [describe your project] using Python"
-                    st.rerun()
+                st.toast("🚀 Loading Development mode...", icon="🚀")
+                st.session_state.agent_mode = "general_assistant"
+                st.session_state.quick_action_prompt = "Help me build a [describe your project] using Python"
+                st.rerun()
     
     def _render_single_message(self, message: Dict[str, str], index: int):
         """Render single message - simplified version, mainly for basic message display"""
