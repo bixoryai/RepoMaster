@@ -603,24 +603,22 @@ class EnhancedMessageRenderer:
         EnhancedMessageProcessor.replay_display_messages(st, display_messages)
     
     def _display_welcome_message(self):
-        """Display welcome message"""
+        """Display compact welcome message"""
         st.markdown("""
-        <div style="text-align: center; padding: 4rem 2rem; color: var(--text-secondary);">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">✨</div>
-            <h2 style="color: var(--primary-color); margin-bottom: 1rem;">RepoMaster</h2>
-            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Hello! I'm your AI coding assistant. How can I help you?</p>
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <div style="background: var(--background-secondary); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--border-color);">
-                    🔍 GitHub Repo Search
+        <div style="text-align: center; padding: 1rem 1rem; color: var(--text-secondary);">
+            <p style="font-size: 1rem; margin-bottom: 1rem; color: var(--primary-color);">👋 Hello! I'm your AI coding assistant. How can I help you?</p>
+            <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; font-size: 0.85rem;">
+                <div style="background: var(--background-secondary); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                    🔍 Repo Search
                 </div>
-                <div style="background: var(--background-secondary); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--border-color);">
-                    🐛 Bug Fix & Debug
+                <div style="background: var(--background-secondary); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                    🐛 Debug
                 </div>
-                <div style="background: var(--background-secondary); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--border-color);">
-                    💻 Code Analysis
+                <div style="background: var(--background-secondary); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                    💻 Analysis
                 </div>
-                <div style="background: var(--background-secondary); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--border-color);">
-                    🚀 Project Development
+                <div style="background: var(--background-secondary); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                    🚀 Development
                 </div>
             </div>
         </div>
