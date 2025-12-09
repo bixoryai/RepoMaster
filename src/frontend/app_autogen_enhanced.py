@@ -603,26 +603,39 @@ class EnhancedMessageRenderer:
         EnhancedMessageProcessor.replay_display_messages(st, display_messages)
     
     def _display_welcome_message(self):
-        """Display compact welcome message"""
+        """Display compact welcome message with functional quick-start buttons"""
         st.markdown("""
         <div style="text-align: center; padding: 1rem 1rem; color: var(--text-secondary);">
             <p style="font-size: 1rem; margin-bottom: 1rem; color: var(--primary-color);">👋 Hello! I'm your AI coding assistant. How can I help you?</p>
-            <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; font-size: 0.85rem;">
-                <div style="background: var(--background-secondary); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
-                    🔍 Repo Search
-                </div>
-                <div style="background: var(--background-secondary); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
-                    🐛 Debug
-                </div>
-                <div style="background: var(--background-secondary); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
-                    💻 Analysis
-                </div>
-                <div style="background: var(--background-secondary); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
-                    🚀 Development
-                </div>
-            </div>
         </div>
         """, unsafe_allow_html=True)
+
+        # Quick-start buttons with functionality
+        col1, col2, col3, col4 = st.columns(4)
+
+        with col1:
+            if st.button("🔍 Repo Search", key="quick_repo_search", use_container_width=True, help="Search and analyze GitHub repositories"):
+                st.session_state.agent_mode = "deepsearch"
+                st.session_state.quick_action_prompt = "Search for popular Python machine learning repositories on GitHub"
+                st.rerun()
+
+        with col2:
+            if st.button("🐛 Debug", key="quick_debug", use_container_width=True, help="Debug and fix code issues"):
+                st.session_state.agent_mode = "general_assistant"
+                st.session_state.quick_action_prompt = "Help me debug this code: [paste your code here]"
+                st.rerun()
+
+        with col3:
+            if st.button("💻 Analysis", key="quick_analysis", use_container_width=True, help="Analyze code and repositories"):
+                st.session_state.agent_mode = "repository_agent"
+                st.session_state.quick_action_prompt = "Analyze the structure and key components of this repository"
+                st.rerun()
+
+        with col4:
+            if st.button("🚀 Development", key="quick_development", use_container_width=True, help="Generate code and build projects"):
+                st.session_state.agent_mode = "general_assistant"
+                st.session_state.quick_action_prompt = "Help me build a [describe your project] using Python"
+                st.rerun()
     
     def _render_single_message(self, message: Dict[str, str], index: int):
         """Render single message - simplified version, mainly for basic message display"""
@@ -738,7 +751,14 @@ def chat_interface():
     
     # Set up agent caller
     agent_caller = AgentCaller()
-    
+
+    # Display quick action prompt template if set
+    if st.session_state.get('quick_action_prompt'):
+        st.info(f"💡 **Suggested prompt:** {st.session_state.quick_action_prompt}")
+        if st.button("✖️ Clear suggestion", key="clear_prompt_suggestion"):
+            del st.session_state['quick_action_prompt']
+            st.rerun()
+
     # Handle user input
     if prompt := st.chat_input('💬 Please input your question...', key="chat_input"):
         # Before starting processing, first sync local_files state to ensure it includes all files in current work directory
