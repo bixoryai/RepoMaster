@@ -662,11 +662,7 @@ def chat_interface():
     style_manager = UIStyleManager()
     style_manager.apply_main_styles()
     
-    # Render top navigation
-    user_name = st.session_state.get('username', 'Guest')
-    UIComponentRenderer.render_top_navigation(title="Code RepoMaster", user_name=user_name)
-    
-    # Get user ID
+    # Get user ID (header now in sidebar)
     user_id = get_user_id()
     
     # Initialize config and data
